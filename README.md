@@ -12,6 +12,15 @@ Workflow | What it does
 [`python_dist.yml`](.github/workflows/python_dist.yml) | Builds a Python package's wheel and source tarball
 [`python_release.yml`](.github/workflows/python_release.yml) | Signs the published distributions and makes a GitHub release
 
+## Python import lint
+
+Install `exordos-python-lint` as a development dependency in the Python environment
+used to check the project. Run `python -m flake8 --select H302 <paths>` to check
+its Python sources. H302 flags direct imports of classes, functions, and constants
+that it can resolve. Module imports and module re-exports are allowed.
+
+Run the plugin tests with `uv run --locked python -m unittest discover -s tests`.
+
 ## Usage
 
 A typical element repository's `.github/workflows/build.yml`:

@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77.0.3"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "exordos-python-lint"
+version = "0.1.0"
+description = "Flake8 rules shared by Exordos repositories"
+requires-python = ">=3.10"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+dependencies = [
+    "astroid>=4.3.4,<5.0.0",  # LGPL-2.1-or-later
+    "flake8>=7.3.0,<8.0.0",  # MIT
+]
+
+[project.entry-points."flake8.extension"]
+H302 = "exordos_lint:ModuleImports"
+
+[tool.setuptools.packages.find]
+where = ["src"]
